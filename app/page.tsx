@@ -92,7 +92,7 @@ export default function HomePage() {
                 width={1280}
                 height={720}
                 priority
-                className="w-full rounded-none object-cover sm:rounded-2xl"
+                className="w-full object-cover [mask-image:radial-gradient(ellipse_90%_90%_at_50%_50%,black_55%,transparent_98%)]"
               />
             </div>
           </div>

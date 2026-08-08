@@ -37,8 +37,8 @@ export function CartDrawer() {
       <aside
         role="dialog"
         aria-label="Shopping cart"
-        className={`absolute right-0 top-0 flex h-full w-full max-w-md flex-col bg-white shadow-2xl transition-transform duration-300 [transition-timing-function:var(--ease-out-expo)] ${
-          isOpen ? "translate-x-0" : "translate-x-full"
+        className={`absolute right-0 top-0 flex h-full w-full max-w-md flex-col bg-white shadow-2xl transition-transform [transition-timing-function:var(--ease-out-expo)] ${
+          isOpen ? "translate-x-0 duration-300" : "translate-x-full duration-200"
         }`}
       >
         <div className="flex items-center justify-between border-b border-gray-200 px-6 py-4">

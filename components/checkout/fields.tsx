@@ -29,7 +29,7 @@ export function Field({
       />
       <label
         htmlFor={id}
-        className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-[#707070] transition-all peer-focus:top-[13px] peer-focus:text-[11px] peer-[:not(:placeholder-shown)]:top-[13px] peer-[:not(:placeholder-shown)]:text-[11px]"
+        className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-[#707070] transition-[top,font-size] duration-150 ease-out peer-focus:top-[13px] peer-focus:text-[11px] peer-[:not(:placeholder-shown)]:top-[13px] peer-[:not(:placeholder-shown)]:text-[11px]"
       >
         {label}
       </label>

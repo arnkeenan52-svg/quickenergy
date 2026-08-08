@@ -375,7 +375,7 @@ export function CheckoutClient() {
             <button
               type="submit"
               disabled={submitting}
-              className="mt-8 w-full rounded-md bg-cobalt-600 py-4 text-base font-semibold text-white transition-colors hover:bg-cobalt-700 disabled:opacity-70"
+              className="mt-8 w-full rounded-md bg-cobalt-600 py-4 text-base font-semibold text-white transition-[background-color,transform] duration-150 ease-out hover:bg-cobalt-700 active:scale-[0.99] disabled:opacity-70"
             >
               {submitting ? "Processing…" : "Pay now"}
             </button>

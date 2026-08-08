@@ -21,7 +21,7 @@ export function BuyBox({ compact = false }: { compact?: boolean }) {
               role="radio"
               aria-checked={isSelected}
               onClick={() => setSelected(b.id)}
-              className={`relative w-full rounded-xl border-2 p-4 text-left transition-all duration-200 ${
+              className={`relative w-full rounded-xl border-2 p-4 text-left transition-[border-color,background-color,box-shadow] duration-200 ${
                 isSelected
                   ? "border-cobalt-600 bg-cobalt-50 shadow-[0_4px_20px_-8px_rgba(27,47,217,0.4)]"
                   : "border-gray-200 bg-white hover:border-gray-300"
@@ -73,7 +73,7 @@ export function BuyBox({ compact = false }: { compact?: boolean }) {
       <button
         type="button"
         onClick={() => addLine(selected)}
-        className="mt-5 w-full rounded-full bg-cobalt-600 py-4 text-sm font-bold uppercase tracking-wide text-white transition-all duration-200 hover:bg-cobalt-700 active:scale-[0.99]"
+        className="mt-5 w-full rounded-full bg-cobalt-600 py-4 text-sm font-bold uppercase tracking-wide text-white transition-[background-color,transform] duration-150 ease-out hover:bg-cobalt-700 active:scale-[0.97]"
       >
         Add to cart · {formatMoney(bundle.price)}
       </button>
