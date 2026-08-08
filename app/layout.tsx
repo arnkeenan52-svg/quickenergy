@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Archivo, Inter } from "next/font/google";
+import { Archivo, Hanken_Grotesk, Inter } from "next/font/google";
 import { CartProvider } from "@/components/CartContext";
 import "./globals.css";
 
@@ -12,8 +12,15 @@ const inter = Inter({
 const archivo = Archivo({
   subsets: ["latin"],
   variable: "--font-archivo",
-  weight: ["500", "600", "700", "800", "900"],
-  style: ["normal", "italic"],
+  weight: ["800", "900"],
+  style: ["italic"],
+  display: "swap",
+});
+
+const hanken = Hanken_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-hanken",
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -35,7 +42,9 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${inter.variable} ${archivo.variable} antialiased`}>
+      <body
+        className={`${inter.variable} ${archivo.variable} ${hanken.variable} antialiased`}
+      >
         <CartProvider>{children}</CartProvider>
       </body>
     </html>

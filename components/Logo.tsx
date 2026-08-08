@@ -8,7 +8,7 @@ export function Logo({
   return (
     <span className={`inline-flex flex-col items-center leading-none select-none ${className}`}>
       <span
-        className="font-display font-black italic tracking-tight uppercase"
+        className="font-black italic tracking-tight uppercase [font-family:var(--font-logo)]"
         style={{ color, fontSize: "1em", lineHeight: 1 }}
       >
         Quick

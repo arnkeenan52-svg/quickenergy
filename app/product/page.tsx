@@ -31,7 +31,7 @@ export default function ProductPage() {
           <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
             <ProductGallery />
             <div>
-              <h1 className="font-display text-4xl font-black uppercase italic tracking-tight text-cobalt-950 sm:text-5xl">
+              <h1 className="font-display text-4xl font-semibold lowercase tracking-[-0.03em] text-cobalt-950 sm:text-5xl">
                 {PRODUCT.name}
               </h1>
               <div className="mt-3 flex items-center gap-2 text-sm text-gray-500">
@@ -72,7 +72,7 @@ export default function ProductPage() {
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-cobalt-500">
                 — you control the dose
               </p>
-              <h2 className="font-display mt-3 text-3xl font-black uppercase italic tracking-tight text-cobalt-950 sm:text-4xl">
+              <h2 className="font-display mt-3 text-3xl font-semibold lowercase tracking-[-0.03em] text-cobalt-950 sm:text-4xl">
                 One spray or three — your call
               </h2>
             </Reveal>
@@ -81,7 +81,7 @@ export default function ProductPage() {
                 <Reveal key={dose.sprays} delay={i * 80}>
                   <div className="h-full rounded-2xl border border-cobalt-100 p-7">
                     <div className="flex items-baseline gap-2">
-                      <span className="font-display text-5xl font-black italic text-cobalt-600">
+                      <span className="font-display text-5xl font-bold text-cobalt-600">
                         {dose.sprays}
                       </span>
                       <span className="text-sm text-gray-500">
@@ -105,7 +105,7 @@ export default function ProductPage() {
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-cobalt-500">
                   — straight off the label
                 </p>
-                <h2 className="font-display mb-8 mt-3 text-3xl font-black uppercase italic tracking-tight text-cobalt-950 sm:text-4xl">
+                <h2 className="font-display mb-8 mt-3 text-3xl font-semibold lowercase tracking-[-0.03em] text-cobalt-950 sm:text-4xl">
                   Read the label
                 </h2>
                 <SupplementFacts />
@@ -116,7 +116,7 @@ export default function ProductPage() {
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-cobalt-500">
                   — questions
                 </p>
-                <h2 className="font-display mb-4 mt-3 text-3xl font-black uppercase italic tracking-tight text-cobalt-950 sm:text-4xl">
+                <h2 className="font-display mb-4 mt-3 text-3xl font-semibold lowercase tracking-[-0.03em] text-cobalt-950 sm:text-4xl">
                   Good to know
                 </h2>
                 <div className="divide-y divide-cobalt-100">

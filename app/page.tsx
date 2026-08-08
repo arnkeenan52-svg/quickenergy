@@ -19,25 +19,25 @@ const STATS = [
 
 const MOMENTS = [
   {
-    title: "Pre-workout",
+    title: "pre-workout",
     text: "Two sprays in the locker room beat a shaker bottle every time.",
-    image: "/images/lifestyle-gym.webp",
-    alt: "Athlete using QUICK Energy Spray at the gym",
+    image: "/images/product-angle.webp",
+    alt: "QUICK Energy Spray bottle on a reflective blue surface",
   },
   {
-    title: "Deadline mode",
+    title: "deadline mode",
     text: "Keep one next to the keyboard for the final push.",
     image: "/images/lifestyle-desk.webp",
     alt: "QUICK Energy Spray on a desk next to a laptop",
   },
   {
-    title: "The 2pm slump",
+    title: "the 2pm slump",
     text: "Skip the queue and the sugar. Back in it by 2:05.",
-    image: "/images/product-angle.webp",
-    alt: "QUICK Energy Spray bottle on a reflective blue surface",
+    image: "/images/bundle-six.webp",
+    alt: "Six QUICK Energy Spray bottles arranged in two rows",
   },
   {
-    title: "On the move",
+    title: "on the move",
     text: "3 mL of backup energy that lives in any pocket.",
     image: "/images/flavor-mint.webp",
     alt: "QUICK Energy Spray bottle in ice and fresh mint",
@@ -63,7 +63,7 @@ const REVIEWS = [
   },
   {
     name: "Jonas K.",
-    text: "Keep one in my gym bag and one in my desk. Fastest pre-workout ritual I've ever had: spray, fill my bottle, lift.",
+    text: "Keep one in my gym bag and one in my desk. Fastest pre-workout ritual I've ever had.",
   },
   {
     name: "Emma T.",
@@ -71,56 +71,72 @@ const REVIEWS = [
   },
 ];
 
+function Eyebrow({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
+  return (
+    <p
+      className={`flex items-center gap-2 text-xs font-semibold lowercase tracking-wide ${
+        light ? "text-mint-300" : "text-cobalt-600"
+      }`}
+    >
+      <span className={`h-px w-4 ${light ? "bg-mint-300" : "bg-cobalt-600"}`} />
+      {children}
+    </p>
+  );
+}
+
 export default function HomePage() {
   return (
     <>
-      {/* Continuous bottle-cap fade: header + hero share one airbrushed gradient */}
+      {/* Bottle-cap fade into the blue hero */}
       <div className="cap-fade">
         <SiteHeader fade />
         <section className="relative">
-          <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-20 pt-8 sm:px-8 lg:grid-cols-[1fr_1fr] lg:pb-28 lg:pt-14">
-            <div className="relative z-10">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cobalt-950/80">
+          <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 pb-16 pt-6 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-4 lg:pb-24 lg:pt-8">
+            <div className="relative order-2 -mx-5 sm:mx-0 lg:order-1">
+              <Image
+                src="/images/hero-cutout.webp"
+                alt="QUICK Energy Spray bottle in a cloud of cool mist"
+                width={1200}
+                height={677}
+                priority
+                className="hero-product w-full"
+              />
+            </div>
+            <div className="relative z-10 order-1 lg:order-2 lg:mt-20 lg:pl-8">
+              <p className="flex items-center gap-2 text-xs font-semibold lowercase tracking-wide text-cobalt-950/80">
+                <span className="h-px w-4 bg-cobalt-950/60" />
                 energy spray · 32 mg caffeine per spray
               </p>
-              <h1 className="font-display mt-4 text-5xl font-black uppercase italic leading-[0.95] tracking-tight text-white sm:text-6xl lg:text-7xl">
-                Fast energy.
+              <h1 className="font-display mt-4 text-5xl font-semibold lowercase leading-[0.98] tracking-[-0.03em] text-white sm:text-6xl">
+                fast energy,
                 <br />
-                <span className="text-mint-200">Zero crash.</span>
+                <span className="italic text-mint-200">zero crash.</span>
               </h1>
-              <p className="mt-5 max-w-md text-lg leading-relaxed text-white/90">
-                Two sprays of natural caffeine + L-theanine, absorbed in
-                minutes. Clean focus with no sugar, no calories, and no cliff
-                on the way down.
-              </p>
-              <div className="mt-8 flex flex-wrap items-center gap-4">
+              <ul className="mt-6 flex flex-wrap gap-2">
+                {["+ energy", "+ focus", "+ cool mint"].map((chip) => (
+                  <li
+                    key={chip}
+                    className="rounded-full border border-white/40 px-3.5 py-1 text-xs font-medium lowercase text-white"
+                  >
+                    {chip}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-7">
                 <Link
                   href="/#buy"
-                  className="rounded-full bg-white px-8 py-4 text-sm font-bold lowercase tracking-wide text-cobalt-700 transition-transform duration-200 hover:scale-[1.03]"
+                  className="inline-block rounded-full bg-white px-10 py-4 text-sm font-bold lowercase tracking-wide text-cobalt-700 transition-transform duration-200 hover:scale-[1.03]"
                 >
                   shop quick
                 </Link>
-                <Link
-                  href="/product"
-                  className="rounded-full border border-white/50 px-8 py-4 text-sm font-bold lowercase tracking-wide text-white transition-colors hover:bg-white/10"
-                >
-                  the product
-                </Link>
               </div>
-              <div className="mt-6 flex items-center gap-2 text-sm text-white/90">
+              <p className="mt-4 text-xs text-white/80">
+                free shipping on 3-packs and up · 30-day money-back guarantee
+              </p>
+              <div className="mt-5 flex items-center gap-2 text-sm text-white/90">
                 <Stars rating={4.8} className="text-mint-200" />
                 4.8 · 500+ happy sprayers
               </div>
-            </div>
-            <div className="relative -mx-5 sm:mx-0 lg:mt-24">
-              <Image
-                src="/images/hero-single.webp"
-                alt="QUICK Energy Spray bottle in a cloud of cool mist on a blue background"
-                width={1360}
-                height={768}
-                priority
-                className="w-full object-cover [mask-image:radial-gradient(ellipse_85%_85%_at_50%_50%,black_45%,transparent_92%)]"
-              />
             </div>
           </div>
         </section>
@@ -129,14 +145,14 @@ export default function HomePage() {
       <main>
         {/* Stat bar */}
         <section className="border-b border-cobalt-100 bg-white">
-          <div className="mx-auto grid max-w-6xl grid-cols-2 gap-y-8 px-5 py-10 sm:grid-cols-4 sm:px-8">
+          <div className="mx-auto grid max-w-6xl grid-cols-2 gap-y-8 px-5 py-9 sm:grid-cols-4 sm:px-8">
             {STATS.map((stat, i) => (
               <Reveal key={stat.label} delay={i * 60}>
                 <div className="text-center">
-                  <p className="font-display text-3xl font-black italic text-cobalt-600">
+                  <p className="font-display text-2xl font-bold text-cobalt-600">
                     {stat.value}
                   </p>
-                  <p className="mt-1 text-xs font-medium uppercase tracking-widest text-gray-500">
+                  <p className="mt-0.5 text-xs lowercase text-gray-500">
                     {stat.label}
                   </p>
                 </div>
@@ -146,64 +162,69 @@ export default function HomePage() {
         </section>
 
         {/* Explainer */}
-        <section className="bg-white py-20 sm:py-28">
-          <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2">
+        <section className="bg-white py-20 sm:py-24">
+          <div className="mx-auto max-w-6xl px-5 sm:px-8">
             <Reveal>
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-cobalt-500">
-                  what it is
-                </p>
-                <h2 className="font-display mt-3 text-4xl font-black uppercase italic tracking-tight text-cobalt-950 sm:text-5xl">
-                  A coffee&apos;s worth of focus, in your pocket
-                </h2>
-                <p className="mt-5 max-w-lg text-lg leading-relaxed text-gray-600">
-                  QUICK is a sublingual energy spray: natural caffeine that
-                  absorbs through the tissue in your mouth instead of the slow
-                  route through your stomach. Two sprays deliver 64 mg of
-                  caffeine — about two-thirds of a coffee — paired with
-                  L-theanine for the smoothest version of alert you&apos;ve
-                  felt.
-                </p>
-                <ul className="mt-6 flex flex-wrap gap-2">
-                  {["fast acting", "dose control", "no crash"].map((chip) => (
-                    <li
-                      key={chip}
-                      className="rounded-full bg-mint-100 px-4 py-1.5 text-xs font-semibold lowercase text-cobalt-800"
-                    >
-                      {chip}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <Eyebrow>what is quick</Eyebrow>
+              <h2 className="font-display mt-3 max-w-xl text-4xl font-semibold lowercase tracking-[-0.03em] text-cobalt-950 sm:text-5xl">
+                a coffee&apos;s worth of focus, in your pocket.
+              </h2>
             </Reveal>
-            <Reveal delay={100}>
-              <Image
-                src="/images/product-pump.webp"
-                alt="QUICK Energy Spray spraying a fine mist"
-                width={880}
-                height={1168}
-                className="mx-auto w-full max-w-md rounded-2xl shadow-[0_38px_60px_-20px_rgba(12,22,96,0.35)]"
-              />
-            </Reveal>
+            <div className="mt-12 grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+              <Reveal>
+                <Image
+                  src="/images/product-pump.webp"
+                  alt="QUICK Energy Spray with the lid off, spraying a fine mist"
+                  width={900}
+                  height={1200}
+                  className="mx-auto w-full max-w-xs rounded-2xl"
+                />
+              </Reveal>
+              <Reveal delay={100}>
+                <div>
+                  <p className="text-lg font-semibold text-cobalt-600">
+                    It sits in your pocket and works like a coffee.
+                  </p>
+                  <p className="mt-4 max-w-lg leading-relaxed text-gray-600">
+                    QUICK is a sublingual energy spray: pop the lid, spray
+                    under your tongue, and natural caffeine absorbs through
+                    the tissue in your mouth instead of the slow route through
+                    your stomach. Two sprays deliver 64 mg of caffeine —
+                    about two-thirds of a coffee — paired with L-theanine for
+                    the smoothest version of alert you&apos;ve felt.
+                  </p>
+                  <ul className="mt-6 flex flex-wrap gap-2">
+                    {["fast acting", "you set the dose", "no crash", "0 sugar", "0 calories"].map(
+                      (chip) => (
+                        <li
+                          key={chip}
+                          className="rounded-full bg-cobalt-50 px-3.5 py-1.5 text-xs font-medium lowercase text-cobalt-800"
+                        >
+                          {chip}
+                        </li>
+                      ),
+                    )}
+                  </ul>
+                </div>
+              </Reveal>
+            </div>
           </div>
         </section>
 
         {/* Moments */}
-        <section className="bg-cobalt-50 py-20 sm:py-28">
+        <section className="border-y border-cobalt-100 bg-cobalt-50/50 py-20 sm:py-24">
           <div className="mx-auto max-w-6xl px-5 sm:px-8">
             <Reveal>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-cobalt-500">
-                when you spray
-              </p>
-              <h2 className="font-display mt-3 text-4xl font-black uppercase italic tracking-tight text-cobalt-950 sm:text-5xl">
-                Made for the moments that need you sharp
+              <Eyebrow>when you spray</Eyebrow>
+              <h2 className="font-display mt-3 text-4xl font-semibold lowercase tracking-[-0.03em] text-cobalt-950 sm:text-5xl">
+                made for the moments that need you sharp.
               </h2>
             </Reveal>
-            <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {MOMENTS.map((moment, i) => (
                 <Reveal key={moment.title} delay={i * 60}>
-                  <div className="group h-full overflow-hidden rounded-2xl bg-white shadow-[0_20px_40px_-24px_rgba(12,22,96,0.25)]">
-                    <div className="relative aspect-[4/5] overflow-hidden">
+                  <div className="group h-full overflow-hidden rounded-2xl border border-cobalt-100 bg-white">
+                    <div className="relative aspect-square overflow-hidden">
                       <Image
                         src={moment.image}
                         alt={moment.alt}
@@ -213,10 +234,10 @@ export default function HomePage() {
                       />
                     </div>
                     <div className="p-5">
-                      <h3 className="font-display text-lg font-black uppercase italic text-cobalt-950">
+                      <h3 className="font-display text-lg font-semibold lowercase text-cobalt-950">
                         {moment.title}
                       </h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-gray-600">
+                      <p className="mt-1 text-sm leading-relaxed text-gray-600">
                         {moment.text}
                       </p>
                     </div>
@@ -227,228 +248,100 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* How it works */}
-        <section id="how" className="bg-white py-20 sm:py-28">
+        {/* How it works + dose */}
+        <section id="how" className="bg-white py-20 sm:py-24">
           <div className="mx-auto max-w-6xl px-5 sm:px-8">
             <Reveal>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-cobalt-500">
-                how it works
-              </p>
-              <h2 className="font-display mt-3 text-4xl font-black uppercase italic tracking-tight text-cobalt-950 sm:text-5xl">
-                Spray. Wait. Go.
+              <Eyebrow>how it works</Eyebrow>
+              <h2 className="font-display mt-3 text-4xl font-semibold lowercase tracking-[-0.03em] text-cobalt-950 sm:text-5xl">
+                spray. wait. go.
               </h2>
             </Reveal>
-            <div className="mt-12 grid gap-6 sm:grid-cols-3">
+            <div className="mt-10 grid gap-5 sm:grid-cols-3">
               {[
                 {
-                  step: "01",
-                  title: "Spray",
-                  text: "1–3 sprays on your tongue. Cool Mint hits first — the caffeine is right behind it.",
+                  step: "1",
+                  title: "spray",
+                  text: "Pop the lid, 1–3 sprays under your tongue. Cool Mint hits first.",
                 },
                 {
-                  step: "02",
-                  title: "Wait",
-                  text: "Give it 5–15 minutes. Sublingual absorption skips the stomach, so it's already working.",
+                  step: "2",
+                  title: "wait",
+                  text: "Give it 5–15 minutes. Sublingual absorption skips the stomach.",
                 },
                 {
-                  step: "03",
-                  title: "Go",
-                  text: "Smooth focus for hours. Need more later? Wait 20 minutes between rounds, max 12 sprays a day.",
+                  step: "3",
+                  title: "go",
+                  text: "Smooth focus for hours. Wait 20 minutes between rounds, max 12 sprays a day.",
                 },
               ].map((item, i) => (
                 <Reveal key={item.step} delay={i * 80}>
-                  <div className="h-full rounded-2xl border border-cobalt-100 bg-white p-8">
-                    <p className="text-sm font-bold text-cobalt-400">
+                  <div className="h-full rounded-2xl border border-cobalt-100 p-7">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-cobalt-600 text-sm font-bold text-white">
                       {item.step}
-                    </p>
-                    <h3 className="font-display mt-2 text-2xl font-black uppercase italic text-cobalt-950">
+                    </span>
+                    <h3 className="font-display mt-4 text-xl font-semibold lowercase text-cobalt-950">
                       {item.title}
                     </h3>
-                    <p className="mt-3 leading-relaxed text-gray-600">
+                    <p className="mt-2 text-sm leading-relaxed text-gray-600">
                       {item.text}
                     </p>
                   </div>
                 </Reveal>
               ))}
             </div>
-          </div>
-        </section>
-
-        {/* Dose control */}
-        <section className="bg-cobalt-600 py-20 text-white sm:py-28">
-          <div className="mx-auto max-w-6xl px-5 sm:px-8">
-            <Reveal>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-mint-300">
-                you control the dose
-              </p>
-              <h2 className="font-display mt-3 max-w-2xl text-4xl font-black uppercase italic tracking-tight sm:text-5xl">
-                From a nudge to a full coffee
-              </h2>
-            </Reveal>
-            <div className="mt-12 grid gap-6 sm:grid-cols-3">
-              {DOSE_GUIDE.map((dose, i) => (
-                <Reveal key={dose.sprays} delay={i * 80}>
-                  <div className="flex h-full flex-col rounded-2xl bg-white/10 p-8 backdrop-blur">
-                    <div className="flex items-baseline gap-2">
-                      <span className="font-display text-6xl font-black italic text-mint-300">
-                        {dose.sprays}
-                      </span>
-                      <span className="text-sm text-cobalt-100">
+            <Reveal delay={150}>
+              <div className="mt-5 grid gap-5 rounded-2xl bg-cobalt-600 p-7 text-white sm:grid-cols-3 sm:p-9">
+                {DOSE_GUIDE.map((dose) => (
+                  <div key={dose.sprays}>
+                    <p className="font-display text-3xl font-bold">
+                      {dose.sprays}{" "}
+                      <span className="text-base font-medium text-cobalt-200">
                         spray{dose.sprays > 1 ? "s" : ""}
                       </span>
-                    </div>
-                    <p className="mt-4 text-sm font-bold">
+                    </p>
+                    <p className="mt-1 text-sm font-semibold text-mint-200">
                       {dose.caffeine} caffeine
                     </p>
                     <p className="text-sm text-cobalt-100">≈ {dose.equals}</p>
-                    <p className="mt-4 text-sm font-semibold text-mint-200">
-                      {dose.label}
-                    </p>
                   </div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Ingredients */}
-        <section id="ingredients" className="bg-white py-20 sm:py-28">
-          <div className="mx-auto max-w-6xl px-5 sm:px-8">
-            <Reveal>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-cobalt-500">
-                what&apos;s inside
-              </p>
-              <h2 className="font-display mt-3 text-4xl font-black uppercase italic tracking-tight text-cobalt-950 sm:text-5xl">
-                Five ingredients that earn their spot
-              </h2>
-            </Reveal>
-            <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {INGREDIENTS.map((ing, i) => (
-                <Reveal key={ing.name} delay={i * 60}>
-                  <div className="h-full rounded-2xl bg-cobalt-50 p-7">
-                    <p className="text-xs font-bold text-cobalt-500">
-                      {ing.amount}
-                    </p>
-                    <h3 className="mt-1 text-xl font-bold text-cobalt-950">
-                      {ing.name}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-gray-600">
-                      {ing.role}
-                    </p>
-                  </div>
-                </Reveal>
-              ))}
-              <Reveal delay={300}>
-                <div className="flex h-full items-center rounded-2xl border-2 border-dashed border-cobalt-200 p-7">
-                  <p className="text-sm leading-relaxed text-gray-600">
-                    That&apos;s it. No sugar, no calories, no dyes, no mystery
-                    blends — the full label is right below.
-                  </p>
-                </div>
-              </Reveal>
-            </div>
-          </div>
-        </section>
-
-        {/* Supplement facts + comparison */}
-        <section className="bg-cobalt-50 py-20 sm:py-28">
-          <div className="mx-auto grid max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-2">
-            <Reveal>
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-cobalt-500">
-                  straight off the label
-                </p>
-                <h2 className="font-display mb-8 mt-3 text-4xl font-black uppercase italic tracking-tight text-cobalt-950">
-                  Read the label
-                </h2>
-                <SupplementFacts />
-              </div>
-            </Reveal>
-            <Reveal delay={100}>
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-cobalt-500">
-                  the old way vs. quick
-                </p>
-                <h2 className="font-display mb-8 mt-3 text-4xl font-black uppercase italic tracking-tight text-cobalt-950">
-                  Retire the energy drink
-                </h2>
-                <div className="overflow-hidden rounded-xl border border-cobalt-100 bg-white">
-                  <div className="grid grid-cols-2 bg-cobalt-100/60 text-sm font-bold text-cobalt-950">
-                    <p className="px-5 py-3 text-gray-500">Energy drinks</p>
-                    <p className="border-l border-cobalt-100 px-5 py-3 text-cobalt-600">
-                      QUICK
-                    </p>
-                  </div>
-                  {COMPARISON.map(([them, us]) => (
-                    <div
-                      key={us}
-                      className="grid grid-cols-2 border-t border-cobalt-100 text-sm"
-                    >
-                      <p className="px-5 py-4 text-gray-500">{them}</p>
-                      <p className="border-l border-cobalt-100 px-5 py-4 font-medium text-cobalt-950">
-                        {us}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </section>
-
-        {/* Flavor */}
-        <section className="relative overflow-hidden bg-cobalt-950 py-20 text-white sm:py-28">
-          <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2">
-            <Reveal>
-              <Image
-                src="/images/flavor-mint.webp"
-                alt="QUICK Energy Spray bottle among fresh mint leaves and ice"
-                width={1024}
-                height={1024}
-                className="w-full rounded-2xl object-cover"
-              />
-            </Reveal>
-            <Reveal delay={100}>
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-mint-300">
-                  flavor 01
-                </p>
-                <h2 className="font-display mt-3 text-5xl font-black uppercase italic tracking-tight text-mint-200 sm:text-6xl">
-                  Cool Mint
-                </h2>
-                <p className="mt-5 max-w-md text-lg leading-relaxed text-cobalt-100">
-                  Cold, clean, and gone in a second — a mint sharp enough to
-                  double as a breath spray, with none of the bitterness you
-                  brace for from caffeine. More flavors are on the bench,
-                  warming up.
-                </p>
+                ))}
               </div>
             </Reveal>
           </div>
         </section>
 
         {/* Reviews */}
-        <section className="bg-white py-20 sm:py-28">
+        <section className="border-y border-cobalt-100 bg-cobalt-50/50 py-20 sm:py-24">
           <div className="mx-auto max-w-6xl px-5 sm:px-8">
             <Reveal>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-cobalt-500">
-                the word on quick
-              </p>
-              <h2 className="font-display mt-3 text-4xl font-black uppercase italic tracking-tight text-cobalt-950 sm:text-5xl">
-                Sprayers gonna spray
+              <Eyebrow>real people, real energy</Eyebrow>
+              <h2 className="font-display mt-3 text-4xl font-semibold lowercase tracking-[-0.03em] text-cobalt-950 sm:text-5xl">
+                the reviews are in.
               </h2>
             </Reveal>
-            <div className="mt-12 grid gap-6 sm:grid-cols-2">
+            <Reveal delay={80}>
+              <div className="mt-8 flex items-center gap-3 rounded-2xl border border-cobalt-100 bg-white px-6 py-4">
+                <span className="font-display text-2xl font-bold text-cobalt-950">
+                  4.8
+                </span>
+                <Stars rating={4.8} className="text-cobalt-600" />
+                <span className="text-sm text-gray-500">
+                  500+ verified customers
+                </span>
+              </div>
+            </Reveal>
+            <div className="mt-6 grid gap-5 sm:grid-cols-2">
               {REVIEWS.map((review, i) => (
                 <Reveal key={review.name} delay={i * 60}>
-                  <figure className="h-full rounded-2xl bg-cobalt-50 p-7">
-                    <p aria-hidden="true" className="tracking-tight text-cobalt-600">
+                  <figure className="h-full rounded-2xl border border-cobalt-100 bg-white p-6">
+                    <p aria-hidden="true" className="text-sm tracking-tight text-cobalt-600">
                       ★★★★★
                     </p>
-                    <blockquote className="mt-3 leading-relaxed text-cobalt-950">
+                    <blockquote className="mt-2 text-sm leading-relaxed text-cobalt-950">
                       “{review.text}”
                     </blockquote>
-                    <figcaption className="mt-4 text-xs font-semibold uppercase tracking-wide text-gray-500">
+                    <figcaption className="mt-3 text-xs font-semibold text-gray-500">
                       {review.name} · early customer
                     </figcaption>
                   </figure>
@@ -458,8 +351,81 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* What's inside */}
+        <section id="ingredients" className="bg-white py-20 sm:py-24">
+          <div className="mx-auto max-w-6xl px-5 sm:px-8">
+            <Reveal>
+              <Eyebrow>read the label</Eyebrow>
+              <h2 className="font-display mt-3 text-4xl font-semibold lowercase tracking-[-0.03em] text-cobalt-950 sm:text-5xl">
+                what&apos;s actually in there.
+              </h2>
+            </Reveal>
+            <div className="mt-12 grid gap-10 lg:grid-cols-2">
+              <Reveal>
+                <SupplementFacts />
+              </Reveal>
+              <Reveal delay={100}>
+                <div className="space-y-3">
+                  {INGREDIENTS.map((ing) => (
+                    <div
+                      key={ing.name}
+                      className="rounded-xl border border-cobalt-100 p-5"
+                    >
+                      <div className="flex items-baseline justify-between gap-3">
+                        <h3 className="font-semibold text-cobalt-950">
+                          {ing.name}
+                        </h3>
+                        <span className="shrink-0 text-xs font-semibold text-cobalt-500">
+                          {ing.amount}
+                        </span>
+                      </div>
+                      <p className="mt-1 text-sm leading-relaxed text-gray-600">
+                        {ing.role}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </Reveal>
+            </div>
+          </div>
+        </section>
+
+        {/* Comparison */}
+        <section className="bg-cobalt-600 py-20 text-white sm:py-24">
+          <div className="mx-auto max-w-4xl px-5 sm:px-8">
+            <Reveal>
+              <div className="text-center">
+                <h2 className="font-display text-4xl font-semibold lowercase tracking-[-0.03em] sm:text-5xl">
+                  built to retire the energy drink.
+                </h2>
+              </div>
+            </Reveal>
+            <Reveal delay={100}>
+              <div className="mt-10 overflow-hidden rounded-2xl bg-white/10 backdrop-blur">
+                <div className="grid grid-cols-2 border-b border-white/15 text-sm font-bold">
+                  <p className="px-5 py-3.5 text-cobalt-200">energy drinks</p>
+                  <p className="border-l border-white/15 px-5 py-3.5 text-mint-200">
+                    quick
+                  </p>
+                </div>
+                {COMPARISON.map(([them, us]) => (
+                  <div
+                    key={us}
+                    className="grid grid-cols-2 border-b border-white/10 text-sm last:border-b-0"
+                  >
+                    <p className="px-5 py-3.5 text-cobalt-100">{them}</p>
+                    <p className="border-l border-white/15 px-5 py-3.5 font-medium">
+                      {us}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
         {/* Buy */}
-        <section id="buy" className="bg-cobalt-50 py-20 sm:py-28">
+        <section id="buy" className="bg-white py-20 sm:py-24">
           <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2">
             <Reveal>
               <Image
@@ -467,16 +433,14 @@ export default function HomePage() {
                 alt="Six QUICK Energy Spray bottles arranged in two rows"
                 width={1024}
                 height={1024}
-                className="mx-auto w-full max-w-md rounded-2xl shadow-[0_38px_60px_-20px_rgba(12,22,96,0.35)]"
+                className="mx-auto w-full max-w-md rounded-2xl"
               />
             </Reveal>
             <Reveal delay={100}>
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-cobalt-500">
-                  grab yours
-                </p>
-                <h2 className="font-display mt-3 text-4xl font-black uppercase italic tracking-tight text-cobalt-950 sm:text-5xl">
-                  Pick your pack
+                <Eyebrow>grab yours</Eyebrow>
+                <h2 className="font-display mt-3 text-4xl font-semibold lowercase tracking-[-0.03em] text-cobalt-950 sm:text-5xl">
+                  pick your pack.
                 </h2>
                 <p className="mb-8 mt-3 text-gray-600">
                   Every bottle: 12 sprays, 6 servings, Cool Mint.
@@ -488,14 +452,12 @@ export default function HomePage() {
         </section>
 
         {/* FAQ */}
-        <section id="faq" className="bg-white py-20 sm:py-28">
+        <section id="faq" className="border-t border-cobalt-100 bg-white py-20 sm:py-24">
           <div className="mx-auto max-w-3xl px-5 sm:px-8">
             <Reveal>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-cobalt-500">
-                questions
-              </p>
-              <h2 className="font-display mt-3 text-4xl font-black uppercase italic tracking-tight text-cobalt-950 sm:text-5xl">
-                Before you ask
+              <Eyebrow>questions</Eyebrow>
+              <h2 className="font-display mt-3 text-4xl font-semibold lowercase tracking-[-0.03em] text-cobalt-950 sm:text-5xl">
+                before you ask.
               </h2>
             </Reveal>
             <div className="mt-10 divide-y divide-cobalt-100">
@@ -517,19 +479,12 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Final CTA over campaign imagery */}
-        <section className="relative overflow-hidden bg-cobalt-600 text-white">
-          <Image
-            src="/images/banner-wide.webp"
-            alt=""
-            fill
-            sizes="100vw"
-            className="object-cover opacity-40"
-          />
-          <div className="relative mx-auto max-w-2xl px-5 py-24 text-center sm:px-8 sm:py-32">
+        {/* Final CTA */}
+        <section className="bg-cobalt-600 py-20 text-center text-white sm:py-24">
+          <div className="mx-auto max-w-2xl px-5 sm:px-8">
             <Reveal>
-              <h2 className="font-display text-4xl font-black uppercase italic tracking-tight sm:text-5xl">
-                Energy that keeps up with you
+              <h2 className="font-display text-4xl font-semibold lowercase tracking-[-0.03em] sm:text-5xl">
+                energy that keeps up with you.
               </h2>
               <Link
                 href="/#buy"
