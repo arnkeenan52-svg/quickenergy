@@ -21,7 +21,7 @@ export function ProductGallery() {
           className="object-cover"
         />
       </div>
-      <div className="mt-4 grid grid-cols-4 gap-3">
+      <div className="mt-4 grid grid-cols-6 gap-2 sm:gap-3">
         {PRODUCT.gallery.map((img, i) => (
           <button
             key={img.src}

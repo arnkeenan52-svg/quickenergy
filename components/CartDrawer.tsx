@@ -2,16 +2,18 @@
 
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { bundleFor, useCart } from "@/components/CartContext";
 import { PRODUCT, formatMoney } from "@/lib/product";
 
 export function CartDrawer() {
   const { lines, isOpen, closeCart, setQty, removeLine, subtotal } = useCart();
   const router = useRouter();
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!isOpen) return;
+    closeButtonRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") closeCart();
     };
@@ -26,7 +28,7 @@ export function CartDrawer() {
   return (
     <div
       className={`fixed inset-0 z-50 ${isOpen ? "" : "pointer-events-none"}`}
-      aria-hidden={!isOpen}
+      inert={!isOpen}
     >
       <div
         onClick={closeCart}
@@ -44,6 +46,7 @@ export function CartDrawer() {
         <div className="flex items-center justify-between border-b border-gray-200 px-6 py-4">
           <h2 className="text-lg font-semibold">Your cart</h2>
           <button
+            ref={closeButtonRef}
             type="button"
             onClick={closeCart}
             aria-label="Close cart"
@@ -121,7 +124,7 @@ export function CartDrawer() {
                         <button
                           type="button"
                           onClick={() => removeLine(line.bundleId)}
-                          className="text-xs text-gray-400 underline underline-offset-2 hover:text-gray-600"
+                          className="text-xs text-gray-600 underline underline-offset-2 hover:text-gray-900"
                         >
                           Remove
                         </button>
@@ -132,6 +135,11 @@ export function CartDrawer() {
               })}
             </ul>
             <div className="border-t border-gray-200 px-6 py-5">
+              {!lines.some((l) => l.bundleId !== "1-pack") && (
+                <p className="mb-3 rounded-lg bg-mint-100 px-3 py-2 text-xs text-cobalt-900">
+                  Tip: 3-packs and up ship free.
+                </p>
+              )}
               <div className="mb-1 flex justify-between text-sm">
                 <span className="text-gray-600">Subtotal</span>
                 <span className="font-semibold">{formatMoney(subtotal)}</span>

@@ -18,7 +18,7 @@ export function Footer() {
           </div>
           <div className="grid grid-cols-2 gap-10 text-sm sm:gap-16">
             <div>
-              <p className="mb-3 font-mono text-[11px] uppercase tracking-widest text-cobalt-300">
+              <p className="mb-3 text-[11px] font-bold uppercase tracking-widest text-cobalt-300">
                 Shop
               </p>
               <ul className="space-y-2 text-cobalt-100">
@@ -40,7 +40,7 @@ export function Footer() {
               </ul>
             </div>
             <div>
-              <p className="mb-3 font-mono text-[11px] uppercase tracking-widest text-cobalt-300">
+              <p className="mb-3 text-[11px] font-bold uppercase tracking-widest text-cobalt-300">
                 Legal
               </p>
               <ul className="space-y-2 text-cobalt-100">

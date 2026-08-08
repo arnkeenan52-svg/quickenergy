@@ -73,9 +73,20 @@ interface SelectProps {
   name: string;
   options: string[];
   autoComplete?: string;
+  required?: boolean;
+  value?: string;
+  onChange?: (e: React.ChangeEvent<HTMLSelectElement>) => void;
 }
 
-export function Select({ label, name, options, autoComplete }: SelectProps) {
+export function Select({
+  label,
+  name,
+  options,
+  autoComplete,
+  required,
+  value,
+  onChange,
+}: SelectProps) {
   const id = useId();
   return (
     <div className="relative">
@@ -83,6 +94,10 @@ export function Select({ label, name, options, autoComplete }: SelectProps) {
         id={id}
         name={name}
         autoComplete={autoComplete}
+        required={required}
+        value={value}
+        onChange={onChange}
+        defaultValue={value === undefined ? options[0] : undefined}
         className="h-[52px] w-full appearance-none rounded-md border border-[#d9d9d9] bg-white px-3 pt-4 text-sm text-[#1a1a1a] outline-none focus:border-cobalt-600 focus:shadow-[0_0_0_1px_#1b2fd9]"
       >
         {options.map((option) => (

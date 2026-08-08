@@ -48,6 +48,32 @@ body {
   color: #fff;
 }
 
+/* Bottle-cap fade: long airbrushed mint-to-cobalt gradient with grain to kill banding */
+.cap-fade {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    #a9f0ce 0%,
+    #a2eecb 10%,
+    #8ee5c9 21%,
+    #70d7cc 32%,
+    #50bfd8 43%,
+    #3795e0 54%,
+    #2767e3 66%,
+    #1c3ce0 80%,
+    #1b2fd9 100%
+  );
+}
+
+.cap-fade::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
 /* Announcement marquee */
 @keyframes marquee-x {
   from {

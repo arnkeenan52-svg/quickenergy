@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Archivo, Inter, JetBrains_Mono } from "next/font/google";
+import { Archivo, Inter } from "next/font/google";
 import { CartProvider } from "@/components/CartContext";
 import "./globals.css";
 
@@ -17,13 +17,6 @@ const archivo = Archivo({
   display: "swap",
 });
 
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains",
-  weight: ["400", "500", "700"],
-  display: "swap",
-});
-
 export const metadata: Metadata = {
   metadataBase: new URL("https://quickenergy.vercel.app"),
   title: "QUICK Energy Spray — Energy + Focus, Fast Acting, No Crash",
@@ -33,7 +26,7 @@ export const metadata: Metadata = {
     title: "QUICK Energy Spray",
     description:
       "Energy + focus in your pocket. Natural caffeine, fast acting, no crash.",
-    images: ["/images/banner-wide.webp"],
+    images: ["/images/hero-single.webp"],
   },
 };
 
@@ -42,9 +35,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body
-        className={`${inter.variable} ${archivo.variable} ${mono.variable} antialiased`}
-      >
+      <body className={`${inter.variable} ${archivo.variable} antialiased`}>
         <CartProvider>{children}</CartProvider>
       </body>
     </html>

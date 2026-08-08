@@ -23,6 +23,8 @@ export const PRODUCT = {
   gallery: [
     { src: "/images/product-front.webp", alt: "QUICK Energy Spray — Cool Mint, front" },
     { src: "/images/product-pump.webp", alt: "QUICK Energy Spray with the cap off, spraying a fine mist" },
+    { src: "/images/product-angle.webp", alt: "QUICK Energy Spray on a reflective blue surface" },
+    { src: "/images/bundle-six.webp", alt: "Six QUICK Energy Spray bottles arranged in two rows" },
     { src: "/images/lifestyle-gym.webp", alt: "Athlete using QUICK Energy Spray at the gym" },
     { src: "/images/lifestyle-desk.webp", alt: "QUICK Energy Spray on a desk next to a laptop" },
   ],

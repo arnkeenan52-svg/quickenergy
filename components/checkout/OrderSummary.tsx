@@ -11,28 +11,26 @@ export function OrderSummary({
   shippingPrice,
   freeShipping,
   discount,
+  applied,
   onDiscount,
 }: {
   shippingPrice: number;
   freeShipping: boolean;
   discount: number;
-  onDiscount: (amount: number) => void;
+  applied: boolean;
+  onDiscount: (amount: number, applied: boolean) => void;
 }) {
   const { lines, subtotal } = useCart();
   const [code, setCode] = useState("");
-  const [applied, setApplied] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const total = Math.max(0, subtotal - discount) + shippingPrice;
 
   const applyCode = () => {
     if (code.trim().toUpperCase() === DISCOUNT_CODE) {
-      onDiscount(Math.round(subtotal * 10) / 100);
-      setApplied(true);
+      onDiscount(Math.round(subtotal * 10) / 100, true);
       setError(null);
     } else {
       setError("Enter a valid discount code");
-      onDiscount(0);
-      setApplied(false);
     }
   };
 
@@ -124,7 +122,7 @@ export function OrderSummary({
           <dt className="text-[#707070]">Shipping</dt>
           <dd className="font-medium text-[#1a1a1a]">
             {freeShipping && shippingPrice === 0
-              ? "FREE"
+              ? "Free"
               : formatMoney(shippingPrice)}
           </dd>
         </div>

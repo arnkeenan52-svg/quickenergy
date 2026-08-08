@@ -19,6 +19,7 @@ export interface CartLine {
 interface CartState {
   lines: CartLine[];
   isOpen: boolean;
+  hydrated: boolean;
   addLine: (bundleId: BundleId) => void;
   setQty: (bundleId: BundleId, qty: number) => void;
   removeLine: (bundleId: BundleId) => void;
@@ -104,6 +105,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     () => ({
       lines,
       isOpen,
+      hydrated,
       addLine,
       setQty,
       removeLine,
@@ -112,7 +114,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       subtotal,
       count,
     }),
-    [lines, isOpen, addLine, setQty, removeLine, openCart, closeCart, subtotal, count],
+    [lines, isOpen, hydrated, addLine, setQty, removeLine, openCart, closeCart, subtotal, count],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

@@ -8,7 +8,7 @@ export const SUPPLEMENT_FACTS = {
       dv: "1,000%",
     },
     { name: "Biotin (Vitamin B7)", amount: "30 mcg", dv: "100%" },
-    { name: "Organic Caffeine", amount: "64 mg", dv: "**" },
+    { name: "Natural Caffeine", amount: "64 mg", dv: "**" },
     {
       name: "QUICK Focus Blend",
       amount: "88 mg",
@@ -41,12 +41,12 @@ export const INGREDIENTS = [
   {
     name: "N-Acetyl-L-Tyrosine",
     amount: "Focus Blend",
-    role: "An amino acid that supports mental performance when you're under pressure.",
+    role: "An amino acid that supports mental performance when you're under pressure.*",
   },
   {
     name: "Vitamin B12",
     amount: "24 mcg / serving",
-    role: "1,000% DV of methylcobalamin to support your body's own energy production.",
+    role: "1,000% DV of methylcobalamin to support your body's own energy production.*",
   },
   {
     name: "Biotin",

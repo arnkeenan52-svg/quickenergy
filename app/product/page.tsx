@@ -5,6 +5,7 @@ import { CartDrawer } from "@/components/CartDrawer";
 import { SupplementFacts } from "@/components/SupplementFacts";
 import { Reveal } from "@/components/Reveal";
 import { ProductGallery } from "@/components/ProductGallery";
+import { Stars } from "@/components/Stars";
 import { BuyBox } from "@/components/BuyBox";
 import { DOSE_GUIDE, FAQS } from "@/lib/nutrition";
 import { PRODUCT } from "@/lib/product";
@@ -21,7 +22,7 @@ export default function ProductPage() {
       <SiteHeader />
       <main className="bg-white">
         <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-16">
-          <nav aria-label="Breadcrumb" className="mb-6 font-mono text-xs text-gray-400">
+          <nav aria-label="Breadcrumb" className="mb-6 text-xs font-medium text-gray-400">
             <a href="/" className="hover:text-gray-600">
               home
             </a>{" "}
@@ -34,10 +35,8 @@ export default function ProductPage() {
                 {PRODUCT.name}
               </h1>
               <div className="mt-3 flex items-center gap-2 text-sm text-gray-500">
-                <span aria-hidden="true" className="tracking-tight text-cobalt-600">
-                  ★★★★★
-                </span>
-                4.8 · 500+ verified reviews
+                <Stars rating={4.8} className="text-cobalt-600" />
+                4.8 from 500+ customers
               </div>
               <p className="mt-5 leading-relaxed text-gray-600">
                 {PRODUCT.description}
@@ -51,7 +50,7 @@ export default function ProductPage() {
                 ].map((chip) => (
                   <li
                     key={chip}
-                    className="rounded-full bg-cobalt-50 px-4 py-1.5 font-mono text-xs lowercase text-cobalt-800"
+                    className="rounded-full bg-cobalt-50 px-4 py-1.5 text-xs font-semibold lowercase text-cobalt-800"
                   >
                     {chip}
                   </li>
@@ -70,7 +69,7 @@ export default function ProductPage() {
           {/* Dose */}
           <section className="mt-24">
             <Reveal>
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-cobalt-500">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-cobalt-500">
                 — you control the dose
               </p>
               <h2 className="font-display mt-3 text-3xl font-black uppercase italic tracking-tight text-cobalt-950 sm:text-4xl">
@@ -85,11 +84,11 @@ export default function ProductPage() {
                       <span className="font-display text-5xl font-black italic text-cobalt-600">
                         {dose.sprays}
                       </span>
-                      <span className="font-mono text-sm text-gray-500">
+                      <span className="text-sm text-gray-500">
                         spray{dose.sprays > 1 ? "s" : ""}
                       </span>
                     </div>
-                    <p className="mt-3 font-mono text-sm font-bold text-cobalt-950">
+                    <p className="mt-3 text-sm font-bold text-cobalt-950">
                       {dose.caffeine} caffeine
                     </p>
                     <p className="text-sm text-gray-500">≈ {dose.equals}</p>
@@ -103,18 +102,18 @@ export default function ProductPage() {
           <section className="mt-24 grid gap-12 lg:grid-cols-2">
             <Reveal>
               <div>
-                <p className="font-mono text-xs uppercase tracking-[0.2em] text-cobalt-500">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-cobalt-500">
                   — straight off the label
                 </p>
                 <h2 className="font-display mb-8 mt-3 text-3xl font-black uppercase italic tracking-tight text-cobalt-950 sm:text-4xl">
-                  Supplement facts
+                  Read the label
                 </h2>
                 <SupplementFacts />
               </div>
             </Reveal>
             <Reveal delay={100}>
               <div>
-                <p className="font-mono text-xs uppercase tracking-[0.2em] text-cobalt-500">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-cobalt-500">
                   — questions
                 </p>
                 <h2 className="font-display mb-4 mt-3 text-3xl font-black uppercase italic tracking-tight text-cobalt-950 sm:text-4xl">

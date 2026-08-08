@@ -7,28 +7,79 @@ import { Logo } from "@/components/Logo";
 import { useCart } from "@/components/CartContext";
 import { OrderSummary } from "@/components/checkout/OrderSummary";
 import { Field, Select } from "@/components/checkout/fields";
+import { CardBrandIcons } from "@/components/checkout/PaymentMarks";
 
 const SHIPPING_METHODS = [
   { id: "standard", label: "Standard Shipping", eta: "3–5 business days", price: 4.95 },
   { id: "express", label: "Express Shipping", eta: "1–2 business days", price: 12.95 },
 ] as const;
 
+const COUNTRIES = [
+  "United States",
+  "Denmark",
+  "Germany",
+  "Netherlands",
+  "Norway",
+  "Sweden",
+  "United Kingdom",
+];
+
+const US_STATES = [
+  "Alabama", "Alaska", "Arizona", "Arkansas", "California", "Colorado",
+  "Connecticut", "Delaware", "District of Columbia", "Florida", "Georgia",
+  "Hawaii", "Idaho", "Illinois", "Indiana", "Iowa", "Kansas", "Kentucky",
+  "Louisiana", "Maine", "Maryland", "Massachusetts", "Michigan", "Minnesota",
+  "Mississippi", "Missouri", "Montana", "Nebraska", "Nevada", "New Hampshire",
+  "New Jersey", "New Mexico", "New York", "North Carolina", "North Dakota",
+  "Ohio", "Oklahoma", "Oregon", "Pennsylvania", "Rhode Island",
+  "South Carolina", "South Dakota", "Tennessee", "Texas", "Utah", "Vermont",
+  "Virginia", "Washington", "West Virginia", "Wisconsin", "Wyoming",
+];
+
+function BillingAddressFields({ prefix }: { prefix: string }) {
+  return (
+    <div className="space-y-3">
+      <Select label="Country/Region" name={`${prefix}-country`} options={COUNTRIES} />
+      <div className="grid grid-cols-2 gap-3">
+        <Field label="First name" name={`${prefix}-given-name`} required />
+        <Field label="Last name" name={`${prefix}-family-name`} required />
+      </div>
+      <Field label="Address" name={`${prefix}-address`} required />
+      <Field label="Apartment, suite, etc. (optional)" name={`${prefix}-address2`} />
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <Field label="City" name={`${prefix}-city`} required />
+        <Field label="State" name={`${prefix}-state`} />
+        <Field
+          label="ZIP code"
+          name={`${prefix}-zip`}
+          required
+          className="col-span-2 sm:col-span-1"
+        />
+      </div>
+    </div>
+  );
+}
+
 export function CheckoutClient() {
-  const { lines, subtotal, count } = useCart();
+  const { lines, subtotal, count, hydrated } = useCart();
   const router = useRouter();
   const [shipping, setShipping] = useState<string>("standard");
   const [billingSame, setBillingSame] = useState(true);
   const [email, setEmail] = useState("");
+  const [firstName, setFirstName] = useState("");
+  const [country, setCountry] = useState("United States");
   const [submitting, setSubmitting] = useState(false);
   const [discount, setDiscount] = useState(0);
+  const [discountApplied, setDiscountApplied] = useState(false);
 
   const freeShipping = useMemo(
-    () => lines.some((l) => l.bundleId !== "1-pack") || subtotal >= 30,
-    [lines, subtotal],
+    () => lines.some((l) => l.bundleId !== "1-pack"),
+    [lines],
   );
-  const shippingPrice = freeShipping
-    ? 0
-    : (SHIPPING_METHODS.find((m) => m.id === shipping)?.price ?? 0);
+  const shippingPrice =
+    freeShipping && shipping === "standard"
+      ? 0
+      : (SHIPPING_METHODS.find((m) => m.id === shipping)?.price ?? 0);
   const total = Math.max(0, subtotal - discount) + shippingPrice;
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -41,7 +92,16 @@ export function CheckoutClient() {
       try {
         sessionStorage.setItem(
           "quick-last-order",
-          JSON.stringify({ orderNumber, email, total }),
+          JSON.stringify({
+            orderNumber,
+            email,
+            firstName,
+            total,
+            subtotal,
+            discount,
+            shippingPrice,
+            lines,
+          }),
         );
         localStorage.removeItem("quick-cart-v1");
       } catch {
@@ -50,6 +110,10 @@ export function CheckoutClient() {
       window.location.href = "/checkout/confirmation";
     }, 900);
   };
+
+  if (!hydrated) {
+    return <div className="min-h-screen bg-white" />;
+  }
 
   if (count === 0) {
     return (
@@ -70,14 +134,14 @@ export function CheckoutClient() {
   }
 
   return (
-    <div className="min-h-screen bg-white text-[14px] text-[#333]">
+    <div className="min-h-screen bg-white text-[14px] text-[#333] lg:bg-[linear-gradient(90deg,#ffffff_50%,#fafafa_50%)]">
       {/* Checkout header */}
-      <header className="border-b border-[#e6e6e6]">
+      <header className="border-b border-[#e6e6e6] bg-white lg:bg-transparent">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-4 lg:px-8">
           <Link href="/" aria-label="Back to QUICK" className="text-[24px]">
             <Logo color="#1b2fd9" />
           </Link>
-          <Link href="/" aria-label="Back to cart" className="text-cobalt-600">
+          <Link href="/" aria-label="Continue shopping" className="text-cobalt-600">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
               <path d="M6 7h12l1.5 13.5a1 1 0 0 1-1 1.1H5.5a1 1 0 0 1-1-1.1L6 7Z" />
               <path d="M8.5 9.5V6a3.5 3.5 0 1 1 7 0v3.5" />
@@ -86,7 +150,7 @@ export function CheckoutClient() {
         </div>
       </header>
 
-      <div className="mx-auto grid max-w-5xl lg:grid-cols-[57%_43%]">
+      <div className="mx-auto grid max-w-5xl lg:min-h-[calc(100vh-73px)] lg:grid-cols-[57%_43%]">
         {/* Mobile order summary toggle */}
         <details className="border-b border-[#e6e6e6] bg-[#fafafa] lg:hidden">
           <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-4 text-cobalt-600 [&::-webkit-details-marker]:hidden">
@@ -105,14 +169,18 @@ export function CheckoutClient() {
               shippingPrice={shippingPrice}
               freeShipping={freeShipping}
               discount={discount}
-              onDiscount={setDiscount}
+              applied={discountApplied}
+              onDiscount={(amount, applied) => {
+                setDiscount(amount);
+                setDiscountApplied(applied);
+              }}
             />
           </div>
         </details>
 
         {/* Form column */}
-        <main className="px-5 py-8 lg:border-r lg:border-[#e6e6e6] lg:px-8 lg:py-10">
-          <form onSubmit={handleSubmit} noValidate={false}>
+        <main className="bg-white px-5 py-8 lg:border-r lg:border-[#e6e6e6] lg:px-8 lg:py-10">
+          <form onSubmit={handleSubmit}>
             {/* Express checkout (demo buttons) */}
             <fieldset>
               <legend className="mx-auto mb-3 block w-full text-center text-sm text-[#707070]">
@@ -122,23 +190,30 @@ export function CheckoutClient() {
                 <button
                   type="button"
                   title="Demo store — express checkout unavailable"
-                  className="flex h-12 cursor-not-allowed items-center justify-center rounded-md bg-[#5a31f4] font-semibold italic text-white opacity-90"
+                  className="flex h-12 items-center justify-center rounded-md bg-[#5a31f4] text-[17px] font-medium italic text-white"
                 >
-                  shop<span className="font-normal">&nbsp;Pay</span>
+                  shop<span className="font-bold">Pay</span>
                 </button>
                 <button
                   type="button"
                   title="Demo store — express checkout unavailable"
-                  className="flex h-12 cursor-not-allowed items-center justify-center rounded-md bg-[#ffc439] font-bold italic text-[#003087] opacity-90"
+                  className="flex h-12 items-center justify-center rounded-md bg-[#ffc439] text-[17px] font-bold italic"
                 >
-                  PayPal
+                  <span className="text-[#253b80]">Pay</span>
+                  <span className="text-[#179bd7]">Pal</span>
                 </button>
                 <button
                   type="button"
                   title="Demo store — express checkout unavailable"
-                  className="flex h-12 cursor-not-allowed items-center justify-center rounded-md bg-black font-medium text-white opacity-90"
+                  className="flex h-12 items-center justify-center gap-1.5 rounded-md bg-black text-[16px] font-medium text-white"
                 >
-                  G&nbsp;Pay
+                  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.7-.2-2.5H12v4.7h6.5c-.3 1.5-1.1 2.8-2.4 3.7v3h3.9c2.3-2.1 3.5-5.2 3.5-8.9z" />
+                    <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.8-5H1.2v3.1C3.2 21.3 7.3 24 12 24z" />
+                    <path fill="#FBBC05" d="M5.2 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3V6.6H1.2C.4 8.2 0 10 0 12s.4 3.8 1.2 5.4l4-3.1z" />
+                    <path fill="#EA4335" d="M12 4.7c1.8 0 3.3.6 4.6 1.8L20 3.1C18 1.2 15.2 0 12 0 7.3 0 3.2 2.7 1.2 6.6l4 3.1c1-2.9 3.7-5 6.8-5z" />
+                  </svg>
+                  Pay
                 </button>
               </div>
             </fieldset>
@@ -191,18 +266,19 @@ export function CheckoutClient() {
                   label="Country/Region"
                   name="country"
                   autoComplete="country"
-                  options={[
-                    "United States",
-                    "Denmark",
-                    "Germany",
-                    "Netherlands",
-                    "Norway",
-                    "Sweden",
-                    "United Kingdom",
-                  ]}
+                  options={COUNTRIES}
+                  value={country}
+                  onChange={(e) => setCountry(e.target.value)}
                 />
                 <div className="grid grid-cols-2 gap-3">
-                  <Field label="First name" name="given-name" autoComplete="given-name" required />
+                  <Field
+                    label="First name"
+                    name="given-name"
+                    autoComplete="given-name"
+                    required
+                    value={firstName}
+                    onChange={(e) => setFirstName(e.target.value)}
+                  />
                   <Field label="Last name" name="family-name" autoComplete="family-name" required />
                 </div>
                 <Field label="Address" name="address" autoComplete="address-line1" required />
@@ -213,7 +289,17 @@ export function CheckoutClient() {
                 />
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                   <Field label="City" name="city" autoComplete="address-level2" required />
-                  <Field label="State / Region" name="state" autoComplete="address-level1" />
+                  {country === "United States" ? (
+                    <Select
+                      label="State"
+                      name="state"
+                      autoComplete="address-level1"
+                      options={US_STATES}
+                      required
+                    />
+                  ) : (
+                    <Field label="Region (optional)" name="state" autoComplete="address-level1" />
+                  )}
                   <Field
                     label="ZIP code"
                     name="zip"
@@ -236,38 +322,27 @@ export function CheckoutClient() {
               <h2 className="mb-3 text-lg font-semibold text-[#1a1a1a]">
                 Shipping method
               </h2>
-              <div
-                role="radiogroup"
-                aria-label="Shipping method"
-                className="overflow-hidden rounded-md border border-[#d9d9d9]"
-              >
+              <div className="overflow-hidden rounded-md border border-[#d9d9d9]">
                 {SHIPPING_METHODS.map((method, i) => {
                   const isSelected = shipping === method.id;
-                  const price = freeShipping && method.id === "standard" ? 0 : method.price;
+                  const price =
+                    freeShipping && method.id === "standard" ? 0 : method.price;
                   return (
-                    <button
+                    <label
                       key={method.id}
-                      type="button"
-                      role="radio"
-                      aria-checked={isSelected}
-                      onClick={() => setShipping(method.id)}
-                      className={`flex w-full items-center justify-between gap-3 px-4 py-4 text-left transition-colors ${
+                      className={`flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-4 transition-colors ${
                         i > 0 ? "border-t border-[#d9d9d9]" : ""
-                      } ${isSelected ? "border-cobalt-600 bg-cobalt-50/60 outline outline-1 -outline-offset-1 outline-cobalt-600" : "bg-white"}`}
+                      } ${isSelected ? "bg-cobalt-50/60 outline outline-1 -outline-offset-1 outline-cobalt-600" : "bg-white"}`}
                     >
                       <span className="flex items-center gap-3">
-                        <span
-                          aria-hidden="true"
-                          className={`flex h-[18px] w-[18px] items-center justify-center rounded-full border ${
-                            isSelected
-                              ? "border-cobalt-600"
-                              : "border-[#d9d9d9]"
-                          }`}
-                        >
-                          {isSelected && (
-                            <span className="h-2.5 w-2.5 rounded-full bg-cobalt-600" />
-                          )}
-                        </span>
+                        <input
+                          type="radio"
+                          name="shipping-method"
+                          value={method.id}
+                          checked={isSelected}
+                          onChange={() => setShipping(method.id)}
+                          className="h-[18px] w-[18px] accent-cobalt-600"
+                        />
                         <span>
                           <span className="block text-sm">{method.label}</span>
                           <span className="block text-xs text-[#707070]">
@@ -276,9 +351,9 @@ export function CheckoutClient() {
                         </span>
                       </span>
                       <span className="text-sm font-semibold">
-                        {price === 0 ? "FREE" : `$${price.toFixed(2)}`}
+                        {price === 0 ? "Free" : `$${price.toFixed(2)}`}
                       </span>
-                    </button>
+                    </label>
                   );
                 })}
               </div>
@@ -298,15 +373,7 @@ export function CheckoutClient() {
               <div className="overflow-hidden rounded-md border border-[#d9d9d9]">
                 <div className="flex items-center justify-between border-b border-[#d9d9d9] bg-cobalt-50/60 px-4 py-3.5 outline outline-1 -outline-offset-1 outline-cobalt-600">
                   <span className="text-sm">Credit card</span>
-                  <span className="flex gap-1.5" aria-hidden="true">
-                    {["#1a1f71", "#eb001b", "#016fd0"].map((c) => (
-                      <span
-                        key={c}
-                        className="h-5 w-8 rounded-[3px] border border-black/10"
-                        style={{ background: c }}
-                      />
-                    ))}
-                  </span>
+                  <CardBrandIcons />
                 </div>
                 <div className="space-y-3 bg-[#fafafa] p-4">
                   <Field
@@ -315,7 +382,6 @@ export function CheckoutClient() {
                     inputMode="numeric"
                     required
                     icon="lock"
-                    bg="white"
                   />
                   <div className="grid grid-cols-2 gap-3">
                     <Field
@@ -323,7 +389,6 @@ export function CheckoutClient() {
                       name="cc-exp"
                       inputMode="numeric"
                       required
-                      bg="white"
                     />
                     <Field
                       label="Security code"
@@ -331,7 +396,6 @@ export function CheckoutClient() {
                       inputMode="numeric"
                       required
                       icon="help"
-                      bg="white"
                     />
                   </div>
                   <Field
@@ -339,7 +403,6 @@ export function CheckoutClient() {
                     name="cc-name"
                     autoComplete="cc-name"
                     required
-                    bg="white"
                   />
                   <label className="flex items-center gap-2.5 pt-1 text-sm">
                     <input
@@ -350,26 +413,16 @@ export function CheckoutClient() {
                     />
                     Use shipping address as billing address
                   </label>
+                  {!billingSame && (
+                    <div className="border-t border-[#d9d9d9] pt-4">
+                      <h3 className="mb-3 text-sm font-semibold text-[#1a1a1a]">
+                        Billing address
+                      </h3>
+                      <BillingAddressFields prefix="billing" />
+                    </div>
+                  )}
                 </div>
               </div>
-              {!billingSame && (
-                <div className="mt-4 space-y-3">
-                  <h3 className="text-sm font-semibold text-[#1a1a1a]">
-                    Billing address
-                  </h3>
-                  <Field label="Address" name="billing-address" required />
-                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                    <Field label="City" name="billing-city" required />
-                    <Field label="State / Region" name="billing-state" />
-                    <Field
-                      label="ZIP code"
-                      name="billing-zip"
-                      required
-                      className="col-span-2 sm:col-span-1"
-                    />
-                  </div>
-                </div>
-              )}
             </section>
 
             <button
@@ -404,7 +457,11 @@ export function CheckoutClient() {
               shippingPrice={shippingPrice}
               freeShipping={freeShipping}
               discount={discount}
-              onDiscount={setDiscount}
+              applied={discountApplied}
+              onDiscount={(amount, applied) => {
+                setDiscount(amount);
+                setDiscountApplied(applied);
+              }}
             />
           </div>
         </aside>

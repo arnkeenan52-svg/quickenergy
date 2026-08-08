@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useCart } from "@/components/CartContext";
-import { BUNDLES, formatMoney, type BundleId } from "@/lib/product";
+import { BUNDLES, PRODUCT, formatMoney, type BundleId } from "@/lib/product";
 
 export function BuyBox({ compact = false }: { compact?: boolean }) {
   const [selected, setSelected] = useState<BundleId>("3-pack");
@@ -11,64 +11,61 @@ export function BuyBox({ compact = false }: { compact?: boolean }) {
 
   return (
     <div>
-      <div className="space-y-3" role="radiogroup" aria-label="Choose a bundle">
+      <fieldset className="space-y-3">
+        <legend className="sr-only">Choose a bundle</legend>
         {BUNDLES.map((b) => {
           const isSelected = b.id === selected;
           return (
-            <button
+            <label
               key={b.id}
-              type="button"
-              role="radio"
-              aria-checked={isSelected}
-              onClick={() => setSelected(b.id)}
-              className={`relative w-full rounded-xl border-2 p-4 text-left transition-[border-color,background-color,box-shadow] duration-200 ${
+              className={`relative block w-full cursor-pointer rounded-xl border-2 p-4 text-left transition-[border-color,background-color,box-shadow] duration-200 ${
                 isSelected
                   ? "border-cobalt-600 bg-cobalt-50 shadow-[0_4px_20px_-8px_rgba(27,47,217,0.4)]"
                   : "border-gray-200 bg-white hover:border-gray-300"
               }`}
             >
               {b.badge && (
-                <span className="absolute -top-2.5 left-4 rounded-full bg-cobalt-600 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wide text-white">
+                <span className="absolute -top-2.5 left-4 rounded-full bg-cobalt-600 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
                   {b.badge}
                 </span>
               )}
-              <div className="flex items-center gap-3">
-                <span
-                  aria-hidden="true"
-                  className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition-colors ${
-                    isSelected ? "border-cobalt-600" : "border-gray-300"
-                  }`}
-                >
-                  {isSelected && (
-                    <span className="h-2.5 w-2.5 rounded-full bg-cobalt-600" />
-                  )}
-                </span>
-                <div className="flex flex-1 items-center justify-between gap-2">
-                  <div>
-                    <p className="text-sm font-bold">
+              <span className="flex items-center gap-3">
+                <input
+                  type="radio"
+                  name="bundle"
+                  value={b.id}
+                  checked={isSelected}
+                  onChange={() => setSelected(b.id)}
+                  className="h-5 w-5 shrink-0 accent-cobalt-600"
+                />
+                <span className="flex flex-1 items-center justify-between gap-2">
+                  <span>
+                    <span className="block text-sm font-bold">
                       {b.label}
                       <span className="ml-1.5 font-normal text-gray-500">
-                        · {b.bottles * 12} sprays
+                        · {b.bottles * PRODUCT.spraysPerBottle} sprays
                       </span>
-                    </p>
-                    <p className="text-xs text-gray-500">
+                    </span>
+                    <span className="block text-xs text-gray-500">
                       {formatMoney(b.perBottle)} per bottle
-                    </p>
-                  </div>
-                  <div className="text-right">
-                    <p className="text-sm font-bold">{formatMoney(b.price)}</p>
+                    </span>
+                  </span>
+                  <span className="text-right">
+                    <span className="block text-sm font-bold">
+                      {formatMoney(b.price)}
+                    </span>
                     {b.compareAt && (
-                      <p className="text-xs text-gray-400 line-through">
+                      <span className="block text-xs text-gray-400 line-through">
                         {formatMoney(b.compareAt)}
-                      </p>
+                      </span>
                     )}
-                  </div>
-                </div>
-              </div>
-            </button>
+                  </span>
+                </span>
+              </span>
+            </label>
           );
         })}
-      </div>
+      </fieldset>
 
       <button
         type="button"
